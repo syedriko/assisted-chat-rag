@@ -27,7 +27,12 @@ docs:
 model:
 	@echo "Cloning embedding model..."
 	@if [ ! -d "all-mpnet-base-v2" ]; then \
-		git clone https://huggingface.co/sentence-transformers/all-mpnet-base-v2; \
+            git clone --filter=blob:none --no-checkout https://huggingface.co/sentence-transformers/all-mpnet-base-v2; \
+            cd all-mpnet-base-v2; \
+            git sparse-checkout init --cone; \
+            git sparse-checkout set 1_Pooling README.md config.json config_sentence_transformers.json data_config.json model.safetensors modules.json sentence_bert_config.json special_tokens_map.json tokenizer.json tokenizer_config.json train_script.py vocab.txt ; \
+            git checkout main; \
+            rm -rf .git .gitattributes pytorch_model.bin; \
 	else \
 		echo "Model directory already exists, skipping clone"; \
 	fi
